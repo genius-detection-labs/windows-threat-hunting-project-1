@@ -1,0 +1,27 @@
+title: Firewall Modification Using Netsh
+id: 10000004
+status: experimental
+
+description: Detects firewall modification commands executed through netsh
+
+author: genius
+
+logsource:
+  product: windows
+  category: process_creation
+
+detection:
+  selection:
+    Image|endswith:
+      - '\netsh.exe'
+
+    CommandLine|contains:
+      - 'advfirewall'
+
+  condition: selection
+
+level: medium
+
+tags:
+  - attack.defense_evasion
+  - attack.t1562.004

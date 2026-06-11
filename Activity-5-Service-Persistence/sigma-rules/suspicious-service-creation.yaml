@@ -1,0 +1,42 @@
+title: Suspicious Service Creation Using CMD.exe
+
+id: 5f3e2b1a-service-persistence-lab
+
+status: experimental
+
+description: Detects Windows service creation using cmd.exe as the service binary.
+
+author: genius
+
+date: 2026-06-06
+
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+
+logsource:
+  product: windows
+  service: sysmon
+
+detection:
+
+  selection:
+
+    EventID: 1
+
+    Image|endswith:
+      - '\sc.exe'
+
+    CommandLine|contains:
+      - 'create'
+      - 'cmd.exe'
+
+  condition: selection
+
+falsepositives:
+  - Administrative testing
+
+level: high
+
+tags:
+  - attack.persistence
+  - attack.t1543.003

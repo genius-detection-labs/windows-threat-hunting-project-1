@@ -1,0 +1,17 @@
+title: User Account Creation Via Net Command
+
+logsource:
+  product: windows
+
+detection:
+  selection:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+
+    CommandLine|contains:
+      - 'user'
+
+  condition: selection
+
+level: medium

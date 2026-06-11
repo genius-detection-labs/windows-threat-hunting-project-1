@@ -1,0 +1,29 @@
+title: Scheduled Task Creation Via Schtasks
+
+id: 10000003
+
+status: experimental
+
+description: Detects scheduled task creation using schtasks.exe
+
+author: genius
+
+logsource:
+  product: windows
+  category: process_creation
+
+detection:
+  selection:
+    Image|endswith:
+      - '\schtasks.exe'
+
+    CommandLine|contains:
+      - '/create'
+
+  condition: selection
+
+level: medium
+
+tags:
+  - attack.persistence
+  - attack.t1053.005

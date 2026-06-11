@@ -1,0 +1,14 @@
+title: Encoded PowerShell Execution
+
+logsource:
+  product: windows
+
+detection:
+  selection:
+    CommandLine|contains:
+      - '-enc'
+      - '-EncodedCommand'
+
+condition: selection
+
+level: medium
